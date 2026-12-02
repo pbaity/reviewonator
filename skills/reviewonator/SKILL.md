@@ -10,6 +10,8 @@ Review language configuration: write public pull request comments and the review
 Review mode configuration: the default review mode is full.
 Accept an optional mode word, `full` or `early`, after the pull request URL; without one, use the mode in **Review mode configuration**. In full mode, follow **Run the workflow**. In early mode, follow **Run an early review**, which reuses the steps of **Run the workflow** by number.
 
+`<JSON_PATH>` is `~/.local/state/reviewonator/reviews/<owner>-<repo>-<number>.json`, built from the pull request URL; create the directory if needed. Every round of the same pull request reuses this file, so it outlives the session's temporary directories. Write the file with your file-writing tool, then run each `reviewonator` command as a command of its own, with no heredoc, `&&`, or pipe attached, so a blocked or failed write never takes a delivery down with it.
+
 ## Run the workflow
 
 1. Verify prerequisites with `gh --version`, `gh auth status`, and `reviewonator --help`. Only in Codex on macOS, never in Claude Code, a sandboxed `gh auth status` can fail because the sandbox cannot read GitHub CLI credentials from Keychain. In that specific environment, retry the check outside the sandbox with escalated permissions before concluding that authentication is invalid. Stop with a direct installation or authentication instruction only when the host-level check also fails. Never run `gh auth login`, `gh auth logout`, or print, copy, export, or persist the token as a workaround.
